@@ -130,6 +130,28 @@
   <script>
     const API_URL = "https://script.google.com/macros/s/AKfycbz6luFKH9WTq_iMVgvRBYjToJIK5cg0g2XDQB2SkKFGojxWAOnD508pay9M7oIwgnvC/exec";
     const WA_ADMIN = "6285238716510";
+    const LOCAL_PHOTOS = {
+      1: "kopi arabika.jpeg",
+      2: "indomie.jpeg",
+      3: "aqua.jpeg",
+      4: "teh botol sosro.jpeg",
+      5: "silverqueen.jpeg",
+      6: "oreo.jpeg",
+      7: "ultra milk.jpeg",
+      8: "kahf sunscreen.jpeg",
+      9: "samsung tv.jpeg",
+      10: "uniqlo shirt.jpeg",
+      11: "eiger back pack.jpeg",
+      12: "lifebuoy.jpeg",
+      13: "nike air force.jpeg",
+      14: "rucas.jpeg",
+      15: "aerostreet sepatu.jpeg",
+      16: "rexona.jpeg",
+      17: "iphone 15 basic.jpeg",
+      18: "yakult.jpeg",
+      19: "erigo shirt.jpeg",
+      20: "l man.jpeg"
+    };
 
     let products = [];
     let cart = [];
@@ -247,14 +269,15 @@
 
       list.forEach(p => {
         const fallback = buildFallbackImage(p.nama, p.kategori);
-        const fotoUrl = String(p.foto || "").trim() || fallback;
+        const localFoto = LOCAL_PHOTOS[Number(p.id)] || "";
+        const fotoUrl = String(p.foto || "").trim() || localFoto || fallback;
         const stok = Number(p.stok || 0);
         const outOfStock = stok <= 0;
 
         const card = document.createElement("div");
         card.className = "bg-white border border-slate-200 rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition flex flex-col";
         card.innerHTML = `
-          <img src="${escapeHtml(fotoUrl)}" class="h-48 w-full object-cover bg-indigo-50" alt="${escapeHtml(p.nama)}">
+          <img src="${escapeHtml(fotoUrl)}" class="h-56 w-full object-contain bg-white p-3 border-b border-slate-100" alt="${escapeHtml(p.nama)}">
           <div class="p-5 flex-1 flex flex-col justify-between">
             <div>
               <span class="text-xs font-semibold bg-indigo-50 text-indigo-700 px-2.5 py-1 rounded-full">${escapeHtml(p.kategori || "Umum")}</span>
